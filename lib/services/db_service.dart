@@ -230,4 +230,20 @@ class DBService {
     await _db?.close();
     _db = null;
   }
+
+    /// Borra todas las sesiones y puntos de telemetría.
+  /// Útil para "limpiar historial" desde la UI.
+  static Future<void> clearAllData() async {
+    final db = await initDB();
+    // Borrar todo de telemetry_points y sessions
+    await db.delete('telemetry_points');
+    await db.delete('sessions');
+    // Compactar la DB (opcional)
+    try {
+      await db.execute('VACUUM;');
+    } catch (_) {
+      // VACUUM puede no estar soportado en algunas plataformas; ignorar errores.
+    }
+  }
+
 }

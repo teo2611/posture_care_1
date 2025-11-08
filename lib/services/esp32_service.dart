@@ -351,4 +351,32 @@ class ESP32Service with ChangeNotifier {
     _telemetryController.close();
     super.dispose();
   }
+
+    /// Envía texto plano por el websocket (útil para debug o comandos simples)
+  /// Envía texto plano por el websocket (útil para debug o comandos simples)
+  void sendMessage(String s) {
+    if (_channel != null) {
+      try {
+        _channel!.sink.add(s);
+        debugPrint('ESP32Service: sent raw message -> $s');
+      } catch (e) {
+        debugPrint('ESP32Service: sendMessage error: $e');
+      }
+    } else {
+      debugPrint('ESP32Service: cannot sendMessage, channel null');
+    }
+  }
+
+  /// Reinicia (reboot) el dispositivo remoto vía comando JSON { "cmd": "restart" }
+  void rebootDevice() {
+    sendCommand({'cmd': 'restart'});
+  }
+
+  /// Método para solicitar recalibración sin reinicio (opcional)
+  void requestRecalibrate({int samples = 200, int delayMs = 10}) {
+    sendCommand({'cmd': 'recalibrate', 'samples': samples, 'delayMs': delayMs});
+  }
+
+
 }
+

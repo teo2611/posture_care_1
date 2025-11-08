@@ -158,16 +158,16 @@ class _HomePageState extends State<HomePage> {
                           ),
                         ],
                         const SizedBox(height: 12),
-                        Card(
-                          margin: const EdgeInsets.only(top: 12),
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Text(
-                              last?.toString() ?? 'Esperando datos...',
-                              style: const TextStyle(fontSize: 12),
-                            ),
-                          ),
-                        ),
+                        // Card(
+                        //   margin: const EdgeInsets.only(top: 12),
+                        //   child: Padding(
+                        //     padding: const EdgeInsets.all(8.0),
+                        //     child: Text(
+                        //       last?.toString() ?? 'Esperando datos...',
+                        //       style: const TextStyle(fontSize: 12),
+                        //     ),
+                        //   ),
+                        // ),
                       ],
                     ),
                   ),
