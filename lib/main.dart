@@ -15,7 +15,7 @@ void main() {
     MultiProvider(
       providers: [
         ChangeNotifierProvider(
-          create: (_) => ESP32Service(wsUri: 'ws://172.16.2.176:81'),
+          create: (_) => ESP32Service(wsUri: 'ws://172.16.6.202:81'),
         ),
       ],
       child: const MyApp(),
